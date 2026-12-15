@@ -46,7 +46,6 @@ if [ -z "$expected" ] || [ "$(sha256 -q "$work/$image")" != "$expected" ]; then
 fi
 tar -xpf "$work/$image" -C "$work/iso"
 
-mkdir -p /usr/local/etc/pkg/repos
 cat > "$work/repos/FreeBSD.conf" <<EOF
 FreeBSD: { url: "pkg+https://pkg.FreeBSD.org/\${ABI}/$PKG_FLAVOR", enabled: yes }
 EOF

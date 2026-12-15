@@ -53,7 +53,7 @@ case "$driver" in
 	*[!a-zA-Z0-9_]*) echo "Unexpected driver name" >&2; exit 1 ;;
 	*) sysrc devmatch_blocklist+="if_$driver" ;;
 esac
-sysrc wifibox_enable=YES ifconfig_wifibox0=SYNCDHCP \
+sysrc devmatch_enable=YES wifibox_enable=YES ifconfig_wifibox0=SYNCDHCP \
 	background_dhclient_wifibox0=YES defaultroute_delay=0 xdm_enable=YES
 if ! grep -q '^hw.vmm.amdvi.enable=' /boot/loader.conf; then
 	printf '%s\n' 'hw.vmm.amdvi.enable="1"' >> /boot/loader.conf
