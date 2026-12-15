@@ -40,13 +40,12 @@ trap 'rm -rf "$work"' EXIT HUP INT TERM
 mkdir -p "$work/iso" "$work/repo" "$work/repos" "$work/src/release/amd64" "$work/src/release/scripts" \
 	"$work/src/tools/boot" "$root/output"
 image="FreeBSD-${FREEBSD_VERSION}-RELEASE-amd64-disc1.iso"
-mirror="http://ftp5.FreeBSD.org/pub/FreeBSD/releases/amd64/amd64/ISO-IMAGES/${FREEBSD_VERSION}"
-checksums="https://download.freebsd.org/releases/ISO-IMAGES/${FREEBSD_VERSION}"
-fetch -T 60 -o "$work/CHECKSUM.SHA256" "$checksums/CHECKSUM.SHA256-FreeBSD-${FREEBSD_VERSION}-RELEASE-amd64"
-echo "Downloading $image from ftp5.FreeBSD.org (up to 4 attempts)"
+url="https://download.freebsd.org/releases/ISO-IMAGES/${FREEBSD_VERSION}"
+fetch -T 60 -o "$work/CHECKSUM.SHA256" "$url/CHECKSUM.SHA256-FreeBSD-${FREEBSD_VERSION}-RELEASE-amd64"
+echo "Downloading $image from download.freebsd.org (up to 4 attempts)"
 curl --fail --location --retry 3 --connect-timeout 30 \
 	--speed-limit 1000000 --speed-time 60 \
-	--output "$work/$image" "$mirror/$image"
+	--output "$work/$image" "$url/$image"
 expected=$(awk -v file="$image" '$2 == "(" file ")" {print $4}' "$work/CHECKSUM.SHA256")
 if [ -z "$expected" ] || [ "$(sha256 -q "$work/$image")" != "$expected" ]; then
 	echo "ISO checksum mismatch" >&2; exit 1

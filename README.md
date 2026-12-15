@@ -20,7 +20,7 @@ Run **Actions → Build installer → Run workflow** and choose:
   NVIDIA uses `nvidia-driver` and `nvidia-xconfig`.
 
 Download the workflow artifact containing the ISO and SHA-256 checksum.
-The build downloads the ISO from the USA 5 mirror, retrying up to three
+The build downloads the ISO from FreeBSD's CDN, retrying up to three
 times if the transfer stays below 1 MB/s for 60 seconds, and checks it
 against the checksum published by FreeBSD over HTTPS. Packages come from
 the selected official repository at build time, so builds are not pinned
