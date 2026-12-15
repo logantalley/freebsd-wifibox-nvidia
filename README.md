@@ -20,10 +20,12 @@ Run **Actions → Build installer → Run workflow** and choose:
   NVIDIA uses `nvidia-driver` and `nvidia-xconfig`.
 
 Download the workflow artifact containing the ISO and SHA-256 checksum.
-The build checks the downloaded official ISO against FreeBSD's published
-checksum. Packages come from the selected official repository at build
-time, so builds are not pinned to a specific package revision. A local
-build requires a root FreeBSD/amd64 host of the selected release and the
+The build downloads the ISO from the USA 5 mirror, retrying up to three
+times if the transfer stays below 1 MB/s for 60 seconds, and checks it
+against the checksum published by FreeBSD over HTTPS. Packages come from
+the selected official repository at build time, so builds are not pinned
+to a specific package revision. A local build requires a root
+FreeBSD/amd64 host of the selected release, the `curl` package, and the
 same four environment variables; run `sh build/build-iso.sh`.
 
 ## Install and configure
