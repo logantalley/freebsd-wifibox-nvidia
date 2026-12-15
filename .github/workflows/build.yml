@@ -1,0 +1,56 @@
+name: Build installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      username:
+        description: Login name for the new user
+        required: true
+        default: user
+        type: string
+      version:
+        description: FreeBSD RELEASE version
+        required: true
+        default: "15.1"
+        type: string
+      flavor:
+        description: FreeBSD package repository branch
+        required: true
+        type: choice
+        options:
+          - quarterly
+          - latest
+      graphics:
+        description: Graphics driver
+        required: true
+        type: choice
+        options:
+          - intel
+          - amd
+          - nvidia
+
+permissions:
+  contents: read
+
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      USERNAME: ${{ inputs.username }}
+      FREEBSD_VERSION: ${{ inputs.version }}
+      PKG_FLAVOR: ${{ inputs.flavor }}
+      GRAPHICS: ${{ inputs.graphics }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Build on the target FreeBSD release
+        uses: vmactions/freebsd-vm@v1.6.1
+        with:
+          release: ${{ inputs.version }}
+          envs: USERNAME FREEBSD_VERSION PKG_FLAVOR GRAPHICS
+          run: sh build/build-iso.sh
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: freebsd-installer-${{ inputs.version }}-${{ inputs.graphics }}
+          path: output/*
+          if-no-files-found: error

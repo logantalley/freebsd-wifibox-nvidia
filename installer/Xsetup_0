@@ -1,0 +1,2 @@
+#!/bin/sh
+/usr/local/bin/xsetroot -solid '#34485a'
