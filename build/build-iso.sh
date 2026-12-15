@@ -47,7 +47,13 @@ fi
 tar -xpf "$work/$image" -C "$work/iso"
 
 cat > "$work/repos/FreeBSD.conf" <<EOF
-FreeBSD: { url: "pkg+https://pkg.FreeBSD.org/\${ABI}/$PKG_FLAVOR", enabled: yes }
+FreeBSD: {
+	url: "pkg+https://pkg.FreeBSD.org/\${ABI}/$PKG_FLAVOR",
+	mirror_type: "srv",
+	signature_type: "fingerprints",
+	fingerprints: "/usr/share/keys/pkg",
+	enabled: yes
+}
 EOF
 env ASSUME_ALWAYS_YES=yes pkg bootstrap -f
 pkg -o "REPOS_DIR=$work/repos" update -f
