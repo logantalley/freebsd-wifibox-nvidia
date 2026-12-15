@@ -1,0 +1,12 @@
+xlogin*greeting: Welcome to FreeBSD
+xlogin*namePrompt: Login:
+xlogin*passwdPrompt: Password:
+xlogin*background: #e6e9e9
+xlogin*foreground: #243746
+xlogin*greetColor: #243746
+xlogin*failColor: #b51e2b
+xlogin*borderWidth: 1
+xlogin*frameWidth: 1
+xlogin*innerFramesWidth: 1
+xlogin*logoFileName: /usr/local/etc/X11/xdm/beastie.xpm
+xlogin*logoPadding: 16

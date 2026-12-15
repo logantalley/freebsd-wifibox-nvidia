@@ -1,0 +1,8 @@
+Welcome to FreeBSD.
+
+Log in with the configured username and password "user", then run:
+
+    ~/setup
+
+Change the initial password immediately. Graphical login starts after setup
+and a reboot.
