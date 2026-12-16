@@ -73,7 +73,8 @@ cp -R "$work/repo" "$work/iso/custom/repo"
 # shellcheck disable=SC2046
 set -- $(find "$work/repo" -type f -name 'pkg-[0-9]*.pkg' -print)
 [ "$#" -eq 1 ] || { echo "Expected exactly one pkg bootstrap package; found $#" >&2; exit 1; }
-tar -xOf "$1" usr/local/sbin/pkg-static > "$work/iso/custom/pkg-static"
+tar -xOf "$1" /usr/local/sbin/pkg-static > "$work/iso/custom/pkg-static"
+[ -s "$work/iso/custom/pkg-static" ] || { echo "Extracted pkg-static is empty" >&2; exit 1; }
 chmod 755 "$work/iso/custom/pkg-static"
 cp -R "$root/installer/." "$work/iso/custom/"
 printf '%s\n%s\n%s\n' "$USERNAME" "$GRAPHICS" "$gpu_module" > "$work/iso/custom/build.conf"
