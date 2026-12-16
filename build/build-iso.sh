@@ -64,13 +64,15 @@ EOF
 env ASSUME_ALWAYS_YES=yes pkg bootstrap -f
 pkg -o "REPOS_DIR=$work/repos" update -f
 # shellcheck disable=SC2086
-pkg -o "REPOS_DIR=$work/repos" fetch -y -d -s -o "$work/repo" \
+pkg -o "REPOS_DIR=$work/repos" fetch -y -d -o "$work/repo" \
 	pkg wifibox xorg cwm doas xdm $gpu_packages
 pkg repo "$work/repo"
 mkdir -p "$work/iso/custom"
 cp -R "$work/repo" "$work/iso/custom/repo"
-set -- "$work/repo"/All/pkg-[0-9]*.pkg
-[ -f "$1" ] || { echo "pkg bootstrap package missing" >&2; exit 1; }
+# The repository may store packages beneath All/Hashed instead of All/.
+# shellcheck disable=SC2046
+set -- $(find "$work/repo" -type f -name 'pkg-[0-9]*.pkg' -print)
+[ "$#" -eq 1 ] || { echo "Expected exactly one pkg bootstrap package; found $#" >&2; exit 1; }
 tar -xOf "$1" usr/local/sbin/pkg-static > "$work/iso/custom/pkg-static"
 chmod 755 "$work/iso/custom/pkg-static"
 cp -R "$root/installer/." "$work/iso/custom/"
